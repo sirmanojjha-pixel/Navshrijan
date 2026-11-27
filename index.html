@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>नवसृजन डिजिटल टेक्नोलॉजीज | आपके डिजिटल भविष्य का निर्माण</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    }
+    .brand-font {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    /* Animated GIF-style Logo Keyframes */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.03); }
+    }
+    @keyframes pixelPulse1 {
+      0%, 100% { opacity: 1; transform: translate(0, 0); }
+      50% { opacity: 0.35; transform: translate(-2px, -2px); }
+    }
+    @keyframes pixelPulse2 {
+      0%, 100% { opacity: 0.4; transform: translate(0, 0); }
+      50% { opacity: 1; transform: translate(2px, -2px); }
+    }
+    @keyframes swooshGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(249, 115, 22, 0.3)); }
+      50% { filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.85)); }
+    }
+    @keyframes shineSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      60%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+
+    .gif-logo-wrapper {
+      animation: logoFloat 2.8s ease-in-out infinite;
+    }
+    .gif-swoosh {
+      animation: swooshGlow 2.4s ease-in-out infinite;
+    }
+    .gif-pixel-left {
+      animation: pixelPulse1 1.6s ease-in-out infinite;
+    }
+    .gif-pixel-right {
+      animation: pixelPulse2 1.6s ease-in-out infinite;
+    }
+    .logo-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      animation: shineSweep 3.2s infinite;
+      pointer-events: none;
+    }
+
+    /* Slider transitions */
+    .slide-item {
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    }
+    @keyframes progressAnim {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .slider-progress {
+      animation: progressAnim 5.5s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- नेविगेशन बार (Navbar with GIF-Animated Logo) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <!-- कस्टम एनिमेटेड GIF-स्टाइल लोगो -->
+        <div class="relative overflow-hidden rounded-xl p-1 bg-slate-50 border border-slate-200/80 shadow-sm logo-shine gif-logo-wrapper">
+          <svg class="w-11 h-11 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 92L38 28H56L72 66L80 28H96L82 92H64L48 54L40 92H24Z" fill="#0A2540"/>
+            <path class="gif-swoosh" d="M12 88C45 86 85 68 102 34C106 26 98 20 88 22C104 16 116 26 110 42C94 78 48 94 12 88Z" fill="#F97316"/>
+            <g class="gif-pixel-left">
+              <rect x="14" y="54" width="7" height="7" fill="#0A2540"/>
+              <rect x="22" y="44" width="7" height="7" fill="#0A2540"/>
+              <rect x="10" y="65" width="6" height="6" fill="#F97316"/>
+            </g>
+            <g class="gif-pixel-right">
+              <rect x="102" y="12" width="7" height="7" fill="#F97316"/>
+              <rect x="111" y="20" width="6" height="6" fill="#F97316"/>
+              <rect x="96" y="22" width="5" height="5" fill="#0A2540"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-font text-xl sm:text-2xl font-extrabold tracking-tight leading-none">
+            <span class="text-[#0A2540]">NAV</span><span class="text-orange-500">SHRIJAN</span>
+          </div>
+          <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase mt-0.5">डिजिटल टेक्नोलॉजीज</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <a href="#home" class="hover:text-orange-500 transition">होम</a>
+        <a href="#services" class="hover:text-orange-500 transition">सेवाएं</a>
+        <a href="#portfolio" class="hover:text-orange-500 transition">पोर्टफोलियो</a>
+        <a href="#pricing" class="hover:text-orange-500 transition">प्राइसिंग पैकेज</a>
+        <a href="#testimonials" class="hover:text-orange-500 transition">ग्राहक समीक्षा</a>
+        <a href="#contact" class="bg-[#0A2540] hover:bg-orange-500 text-white px-5 py-2.5 rounded-xl transition shadow-md">संपर्क करें</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- फर्स्ट पेज 3-इमेज हीरो स्लाइडर (Hero 3-Image Interactive Slider) -->
+  <section id="home" class="relative bg-[#0A2540] text-white overflow-hidden">
+    <div id="heroSlider" class="relative min-h-[580px] lg:min-h-[640px] flex items-center">
+
+      <!-- स्लाइड 1: कंपनी परिचय व मुख्य पहचान -->
+      <div class="slide-item absolute inset-0 opacity-100 z-10 flex items-center" data-slide="0">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=85" alt="नवसृजन डिजिटल टेक्नोलॉजीज" class="absolute inset-0 w-full h-full object-cover scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A2540]/95 via-[#0A2540]/85 to-[#0A2540]/45"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 border border-orange-400/40 text-xs font-bold px-4 py-1.5 rounded-full mb-5">
+              ✨ आपके डिजिटल भविष्य का निर्माण • Creating Your Digital Future
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-5">
+              नवसृजन डिजिटल टेक्नोलॉजीज के साथ बनाएं अपना <span class="text-orange-400">डिजिटल ब्रांड</span>
+            </h1>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+              हम आधुनिक वेबसाइट डिजाइनिंग, ई-कॉमर्स स्टोर, मोबाइल ऐप, SEO और डिजिटल मार्केटिंग के माध्यम से आपके व्यवसाय को ऑनलाइन पहचान और तेज़ ग्रोथ दिलाते हैं।
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#pricing" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                ₹1,999/- स्पेशल पैकेज देखें
+              </a>
+              <a href="https://wa.me/916207758737?text=नमस्ते%20मनोज%20जी,%20मुझे%20वेबसाइट%20बनवाने%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+                WhatsApp: 6207758737
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- स्लाइड 2: ₹1,999/- स्पेशल स्टार्टर पैकेज डिटेल्स -->
+      <div class="slide-item absolute inset-0 opacity-0 z-0 pointer-events-none flex items-center" data-slide="1">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=85" alt="₹1,999 वेबसाइट पैकेज" class="absolute inset-0 w-full h-full object-cover scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A2540]/95 via-[#0A2540]/85 to-[#0A2540]/45"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 bg-green-500/20 text-green-300 border border-green-400/40 text-xs font-bold px-4 py-1.5 rounded-full mb-5">
+              🔥 सीमित समय का महा-ऑफर • मात्र ₹1,999/- में
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5">
+              कम्पलीट वेबसाइट पैकेज <span class="text-orange-400">सिर्फ ₹1,999/-</span> में शुरू करें
+            </h2>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6">
+              इस पैकेज में आपको मिलता है: <strong>1 फ्री .in डोमेन नाम</strong>, <strong>हाई-स्पीड वेब होस्टिंग</strong>, मोबाइल रिस्पॉन्सिव डिज़ाइन और <strong>सोशल नेटवर्किंग प्रमोशन</strong> बिल्कुल साथ!
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                अभी अपना डोमेन बुक करें
+              </a>
+              <a href="tel:+919473215243" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+                कॉल करें: 9473215243
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- स्लाइड 3: ई-कॉमर्स, मोबाइल ऐप व लाइव पोर्टफोलियो -->
+      <div class="slide-item absolute inset-0 opacity-0 z-0 pointer-events-none flex items-center" data-slide="2">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=85" alt="ई-कॉमर्स और डिजिटल मार्केटिंग" class="absolute inset-0 w-full h-full object-cover scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A2540]/95 via-[#0A2540]/85 to-[#0A2540]/45"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 border border-orange-400/40 text-xs font-bold px-4 py-1.5 rounded-full mb-5">
+              🚀 ई-कॉमर्स • मोबाइल ऐप • SEO • लोगो डिज़ाइन
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5">
+              अपने बिज़नेस को ले जाएं <span class="text-orange-400">हर ग्राहक के मोबाइल</span> तक
+            </h2>
+            <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8">
+              कस्टम ई-कॉमर्स स्टोर, गूगल SEO रैंकिंग, सोशल मीडिया मार्केटिंग और आकर्षक GIF लोगो डिज़ाइन — हमारे लाइव प्रोजेक्ट <strong>ultratough.in</strong> की तरह अपने ब्रांड को भी चमकदार बनाएं।
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#portfolio" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition">
+                हमारा पोर्टफोलियो देखें
+              </a>
+              <a href="#services" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition">
+                सभी सेवाएं जानें
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- स्लाइडर नेविगेशन बटन (Prev / Next Arrows) -->
+      <button id="prevSlide" aria-label="पिछली स्लाइड" class="hidden sm:flex absolute left-4 lg:left-8 z-20 w-12 h-12 rounded-full bg-white/15 hover:bg-orange-500 backdrop-blur border border-white/25 text-white items-center justify-center text-xl font-bold transition shadow-lg">
+        ‹
+      </button>
+      <button id="nextSlide" aria-label="अगली स्लाइड" class="hidden sm:flex absolute right-4 lg:right-8 z-20 w-12 h-12 rounded-full bg-white/15 hover:bg-orange-500 backdrop-blur border border-white/25 text-white items-center justify-center text-xl font-bold transition shadow-lg">
+        ›
+      </button>
+
+      <!-- स्लाइडर डॉट्स व इंडिकेटर (Dots & Slide Captions) -->
+      <div class="absolute bottom-6 left-0 right-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button class="slide-dot px-3.5 py-1.5 rounded-full text-xs font-bold bg-orange-500 text-white transition" data-target="0">01. परिचय</button>
+            <button class="slide-dot px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/20 text-white hover:bg-white/30 transition" data-target="1">02. ₹1,999 ऑफर</button>
+            <button class="slide-dot px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/20 text-white hover:bg-white/30 transition" data-target="2">03. डिजिटल सेवाएं</button>
+          </div>
+          <p class="text-xs text-slate-300 font-medium hidden md:block">
+            सीधा संपर्क: <strong class="text-white">मनोज झा</strong> • +91 6207758737 / 9473215243
+          </p>
+        </div>
+      </div>
+
+      <!-- बॉटम ऑटो-प्ले प्रोग्रेस बार -->
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
+        <div id="progressBar" class="h-full bg-orange-500 slider-progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- क्विक हाइलाइट पट्टी (Trust Strip) -->
+  <section class="bg-white border-b border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-2xl font-extrabold text-[#0A2540]">₹1,999/-</p>
+        <p class="text-xs font-semibold text-slate-500 mt-0.5">स्टार्टर वेबसाइट पैकेज</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-orange-500">फ्री .in डोमेन</p>
+        <p class="text-xs font-semibold text-slate-500 mt-0.5">वेब होस्टिंग व प्रमोशन सहित</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-[#0A2540]">100% रिस्पॉन्सिव</p>
+        <p class="text-xs font-semibold text-slate-500 mt-0.5">मोबाइल व कंप्यूटर फ्रेंडली</p>
+      </div>
+      <div>
+        <p class="text-2xl font-extrabold text-orange-500">सीधा सपोर्ट</p>
+        <p class="text-xs font-semibold text-slate-500 mt-0.5">मनोज झा (6207758737)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- हमारी सेवाएं (Services) -->
+  <section id="services" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">हमारी प्रमुख सेवाएं</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A2540] mt-2">संपूर्ण डिजिटल समाधान एक ही छत के नीचे</h2>
+        <p class="text-slate-600 mt-3">आपके बिज़नेस की हर डिजिटल ज़रूरत के लिए विश्वसनीय और किफायती सेवाएं।</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">🌐</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">वेबसाइट डिजाइनिंग व डेवलपमेंट</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">आकर्षक, मोबाइल-फ्रेंडली और तेज़ लोड होने वाली बिज़नेस व कॉर्पोरेट वेबसाइट्स।</p>
+        </div>
+
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">🛒</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">ई-कॉमर्स वेबसाइट (E-Commerce)</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">ऑनलाइन पेमेंट गेटवे, प्रोडक्ट कैटलॉग और ऑर्डर मैनेजमेंट के साथ ऑनलाइन दुकान शुरू करें।</p>
+        </div>
+
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">📈</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">डिजिटल मार्केटिंग</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">सोशल मीडिया प्रमोशन, फेसबुक/इंस्टाग्राम विज्ञापन और ब्रांड ग्रोथ कैंपेन।</p>
+        </div>
+
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">🔍</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">SEO सर्विसेज (सर्च इंजन ऑप्टिमाइजेशन)</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">गूगल सर्च में अपनी वेबसाइट को ऊपर लाएं और अधिक ग्राहकों तक पहुंचें।</p>
+        </div>
+
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">📱</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">मोबाइल ऐप डेवलपमेंट</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">एंड्रॉइड और वेब-बेस्ड कस्टम मोबाइल एप्लिकेशन का निर्माण।</p>
+        </div>
+
+        <div class="p-7 rounded-2xl border border-slate-200 hover:border-orange-400 hover:shadow-xl transition bg-white group">
+          <div class="w-12 h-12 rounded-xl bg-[#0A2540] group-hover:bg-orange-500 text-white flex items-center justify-center text-2xl transition mb-5">🎨</div>
+          <h3 class="text-xl font-bold text-[#0A2540] mb-2">लोगो व ग्राफिक डिजाइनिंग</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">प्रोफेशनल लोगो, एनिमेटेड GIF लोगो, बैनर, विजिटिंग कार्ड और सोशल मीडिया पोस्टर।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- हमारे बारे में (About Us with HD Image) -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-2xl border border-slate-100">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="नवसृजन डिजिटल टेक्नोलॉजीज टीम" class="w-full h-[390px] object-cover" />
+      </div>
+      <div>
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">हमारे बारे में</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A2540] mt-2 mb-4">क्यों चुनें नवसृजन डिजिटल टेक्नोलॉजीज?</h2>
+        <p class="text-slate-600 leading-relaxed mb-6">
+          <strong>नवसृजन डिजिटल टेक्नोलॉजीज</strong> का उद्देश्य छोटे व मध्यम व्यवसायों, स्टार्टअप्स और संस्थानों को किफायती दरों पर विश्वस्तरीय डिजिटल पहचान दिलाना है। हम समय पर डिलीवरी, पारदर्शी मूल्य और निरंतर तकनीकी सहायता के लिए प्रतिबद्ध हैं।
+        </p>
+        <ul class="space-y-3.5 text-slate-700 font-medium">
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-bold">✓</span> आधुनिक व मोबाइल-फ्रेंडली वेबसाइट डिज़ाइन</li>
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-bold">✓</span> एक ही पैकेज में डोमेन, होस्टिंग और सोशल प्रमोशन</li>
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-bold">✓</span> सीधा संपर्क और तेज़ ग्राहक सहायता</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- पोर्टफोलियो (Portfolio Section) -->
+  <section id="portfolio" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">हमारा पोर्टफोलियो</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A2540] mt-2">हमारे प्रमुख लाइव प्रोजेक्ट्स</h2>
+        <p class="text-slate-600 mt-3">हमारे द्वारा तैयार किए गए सफल वेबसाइट प्रोजेक्ट्स की झलक देखें।</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xl grid md:grid-cols-2">
+        <div class="h-72 md:h-auto">
+          <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1600&q=85" alt="ultratough.in वेबसाइट प्रोजेक्ट" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-8 sm:p-10 flex flex-col justify-center">
+          <span class="inline-block w-fit bg-orange-100 text-orange-700 text-xs font-bold px-3.5 py-1 rounded-full mb-3">लाइव कॉर्पोरेट वेबसाइट</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mb-3 brand-font">ultratough.in</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            <strong>UltraTough (ultratough.in)</strong> के लिए तैयार की गई आधुनिक, तेज़ और रिस्पॉन्सिव वेबसाइट — जिसमें प्रोडक्ट शोकेस, ब्रांड प्रेजेंटेशन और आसान ग्राहक संपर्क सुविधा दी गई है।
+          </p>
+          <a href="https://ultratough.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#0A2540] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition w-fit shadow-md">
+            लाइव वेबसाइट देखें (ultratough.in) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- प्राइसिंग पैकेज (Pricing Package - ₹1,999) -->
+  <section id="pricing" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">किफायती प्राइसिंग पैकेज</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A2540] mt-2">अपने बिज़नेस की ऑनलाइन शुरुआत करें</h2>
+      </div>
+
+      <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-2xl border-2 border-orange-500 overflow-hidden relative">
+        <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white text-center py-2.5 text-xs font-extrabold uppercase tracking-widest">
+          सबसे लोकप्रिय स्टार्टर पैकेज
+        </div>
+        <div class="p-8 sm:p-10 text-center">
+          <h3 class="text-2xl font-extrabold text-[#0A2540]">कम्पलीट वेबसाइट स्टार्टर पैकेज</h3>
+          <div class="my-6 flex items-baseline justify-center gap-1">
+            <span class="text-5xl font-extrabold text-[#0A2540]">₹1,999</span>
+            <span class="text-slate-500 font-semibold">/ केवल</span>
+          </div>
+          <p class="text-sm text-slate-500 mb-8">नए बिज़नेस, दुकान, स्कूल, क्लिनिक और प्रोफेशनल्स के लिए सर्वश्रेष्ठ ऑफर</p>
+
+          <ul class="space-y-4 text-left text-slate-700 font-medium mb-8 border-t border-b border-slate-100 py-6">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">✓</span>
+              <span><strong>1 फ्री .in डोमेन नाम</strong> (आपकी कंपनी के नाम से)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">✓</span>
+              <span><strong>फ्री वेब होस्टिंग (Web Hosting)</strong> हाई-स्पीड सर्वर के साथ</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">✓</span>
+              <span><strong>सोशल नेटवर्किंग प्रमोशन</strong> (Social Media Promotion)</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-green-100 text-green-700 flex items-center justify-center font-bold text-sm">✓</span>
+              <span>मोबाइल रिस्पॉन्सिव वेबसाइट व डायरेक्ट WhatsApp बटन</span>
+            </li>
+          </ul>
+
+          <a href="#contact" class="block w-full bg-[#0A2540] hover:bg-orange-500 text-white font-bold py-4 rounded-xl shadow-lg transition">
+            अभी पैकेज बुक करें
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ग्राहक समीक्षा (Testimonials) -->
+  <section id="testimonials" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">ग्राहक समीक्षा</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0A2540] mt-2">हमारे संतुष्ट ग्राहक क्या कहते हैं</h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-lg">
+        <div class="flex items-center gap-1 text-orange-500 text-xl mb-4">★★★★★</div>
+        <p class="text-slate-700 text-lg italic leading-relaxed mb-6">
+          “नवसृजन डिजिटल टेक्नोलॉजीज और मनोज झा जी का काम बेहद सराहनीय है। उन्होंने बहुत ही कम समय और किफायती बजट में शानदार वेबसाइट और डिजिटल सपोर्ट प्रदान किया। बिज़नेस को ऑनलाइन ले जाने के लिए यह सबसे भरोसेमंद टीम है।”
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-[#0A2540] text-white flex items-center justify-center font-bold text-lg">
+            सु
+          </div>
+          <div>
+            <h4 class="font-extrabold text-[#0A2540] text-lg">सुशील कुमार सिंह (Shushi Kumar Singh)</h4>
+            <p class="text-sm text-slate-500">संतुष्ट ग्राहक • नवसृजन डिजिटल टेक्नोलॉजीज</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- संपर्क सेक्शन (Contact Section) -->
+  <section id="contact" class="py-20 bg-[#0A2540] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+      <div>
+        <span class="text-orange-400 font-bold text-sm uppercase tracking-wider">संपर्क करें</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">आज ही अपनी वेबसाइट बनवाएं</h2>
+        <p class="text-slate-300 leading-relaxed mb-8">
+          किसी भी प्रकार की वेबसाइट, लोगो या डिजिटल मार्केटिंग सेवा के लिए सीधे कॉल या WhatsApp करें।
+        </p>
+
+        <div class="space-y-5 bg-white/10 p-6 sm:p-8 rounded-2xl border border-white/15">
+          <div>
+            <p class="text-xs text-orange-300 uppercase font-bold tracking-wider">संपर्क व्यक्ति (Contact Person)</p>
+            <p class="text-2xl font-extrabold mt-1">मनोज झा (Manoj Jha)</p>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs text-orange-300 uppercase font-bold tracking-wider">मोबाइल व WhatsApp नंबर</p>
+            <p class="text-lg font-bold">
+              📞 <a href="tel:+916207758737" class="hover:text-orange-400 transition">+91 6207758737</a>
+            </p>
+            <p class="text-lg font-bold">
+              📞 <a href="tel:+919473215243" class="hover:text-orange-400 transition">+91 9473215243</a>
+            </p>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="https://wa.me/916207758737" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+              WhatsApp: 6207758737
+            </a>
+            <a href="https://wa.me/919473215243" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+              WhatsApp: 9473215243
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- पूछताछ फॉर्म (Inquiry Form) -->
+      <div class="bg-white text-slate-800 rounded-3xl p-8 shadow-2xl">
+        <h3 class="text-2xl font-extrabold text-[#0A2540] mb-2">प्रोजेक्ट पूछताछ फॉर्म</h3>
+        <p class="text-sm text-slate-500 mb-6">अपनी जानकारी भरें, हम शीघ्र ही आपसे संपर्क करेंगे।</p>
+
+        <form id="inquiryForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">आपका नाम *</label>
+            <input type="text" required placeholder="अपना पूरा नाम लिखें" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">मोबाइल नंबर *</label>
+            <input type="tel" required placeholder="अपना मोबाइल नंबर लिखें" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">सेवा चुनें</label>
+            <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500">
+              <option>₹1,999/- स्टार्टर वेबसाइट पैकेज (.in डोमेन + होस्टिंग + प्रमोशन)</option>
+              <option>ई-कॉमर्स वेबसाइट</option>
+              <option>डिजिटल मार्केटिंग व SEO</option>
+              <option>मोबाइल ऐप डेवलपमेंट</option>
+              <option>लोगो / GIF लोगो डिजाइनिंग</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">संदेश / विवरण</label>
+            <textarea rows="3" placeholder="अपने बिज़नेस या वेबसाइट के बारे में लिखें..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
+            संदेश भेजें
+          </button>
+          <p id="formSuccess" class="hidden text-center text-green-700 bg-green-50 border border-green-200 font-semibold text-sm p-3 rounded-xl">
+            धन्यवाद! आपका संदेश प्राप्त हो गया है। मनोज झा जी शीघ्र ही आपसे संपर्क करेंगे।
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- फुटर (Footer with Animated Logo) -->
+  <footer class="bg-[#06182b] text-slate-400 py-10 border-t border-white/10 text-center text-sm">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col items-center">
+      <div class="flex items-center gap-2.5 mb-2 gif-logo-wrapper">
+        <svg class="w-8 h-8" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 92L38 28H56L72 66L80 28H96L82 92H64L48 54L40 92H24Z" fill="#FFFFFF"/>
+          <path class="gif-swoosh" d="M12 88C45 86 85 68 102 34C106 26 98 20 88 22C104 16 116 26 110 42C94 78 48 94 12 88Z" fill="#F97316"/>
+          <rect class="gif-pixel-right" x="102" y="12" width="7" height="7" fill="#F97316"/>
+        </svg>
+        <span class="brand-font text-lg font-extrabold text-white">NAV<span class="text-orange-400">SHRIJAN</span></span>
+      </div>
+      <p class="font-bold text-white text-base mb-1">नवसृजन डिजिटल टेक्नोलॉजीज (Navshrijan Digital Technologies)</p>
+      <p class="text-orange-400 text-xs mb-3">Creating Your Digital Future</p>
+      <p>संपर्क: मनोज झा (Manoj Jha) | मोबाइल: 6207758737, 9473215243</p>
+      <p class="mt-3 text-xs text-slate-500">© 2026 नवसृजन डिजिटल टेक्नोलॉजीज. सर्वाधिकार सुरक्षित।</p>
+    </div>
+  </footer>
+
+  <script>
+    // 3-Image Hero Slider Logic
+    const slides = document.querySelectorAll('.slide-item');
+    const dots = document.querySelectorAll('.slide-dot');
+    const progressBar = document.getElementById('progressBar');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function resetProgress() {
+      progressBar.classList.remove('slider-progress');
+      void progressBar.offsetWidth;
+      progressBar.classList.add('slider-progress');
+    }
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          slide.classList.add('opacity-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('bg-white/20', 'hover:bg-white/30');
+          dot.classList.add('bg-orange-500');
+        } else {
+          dot.classList.remove('bg-orange-500');
+          dot.classList.add('bg-white/20', 'hover:bg-white/30');
+        }
+      });
+
+      resetProgress();
+    }
+
+    function startAutoSlide() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5500);
+    }
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      showSlide(currentSlide - 1);
+      startAutoSlide();
+    });
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      showSlide(currentSlide + 1);
+      startAutoSlide();
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        showSlide(parseInt(dot.dataset.target, 10));
+        startAutoSlide();
+      });
+    });
+
+    // Touch swipe support for mobile slider
+    let touchStartX = 0;
+    const sliderEl = document.getElementById('heroSlider');
+    sliderEl.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    sliderEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        showSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+        startAutoSlide();
+      }
+    }, { passive: true });
+
+    startAutoSlide();
+
+    // Form Submission Handler
+    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
